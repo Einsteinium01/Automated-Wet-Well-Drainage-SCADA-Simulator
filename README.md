@@ -2,33 +2,143 @@
 
 Interactive 3D Digital Twin, Hydraulic Physics Engine, and SCADA Telemetry Simulator modeling an automated wet-well stormwater drainage system for UAE urban corridors.
 
-## Domain Grounding
+---
 
-Built directly from the project problem/solution artifacts in `reference/`:
-- **Problem & Root Causes (`reference/problem.jpeg`):** Six root-cause categories driving urban water-logging—insufficient drainage capacity, blocked drains, intense rainfall/sudden downpours, rapid urbanization/impermeable concrete surfaces, low-lying road design, delayed maintenance, and emergency response delays.
-- **UAE Relevance (`reference/solutions (4).jpeg`):** Models the **16 April 2024** cloudburst benchmark (**254 mm** in Al Ain in under 24 hours; **144 mm** at Dubai International Airport) on high-runoff impermeable urban arteries.
-- **Automated Working Mechanism (`reference/working.txt`, `reference/solution.jpeg`, `reference/solutions (1).jpeg`, `reference/solutions (3).jpeg`):**
-  1. Rainwater collection via grated underpass inlets into underground wet wells.
-  2. Continuous ultrasonic, radar, and pressure water-level detection with 2-out-of-3 redundant voting.
-  3. PLC threshold comparison (`0.55 m` stop, `1.25 m` Lead Pump 1, `2.05 m` Lag Pump 2, `2.70 m` Peak Pump 3, `3.15 m` Critical Alarm).
-  4. Sequential multi-pump activation + automatic failover on pump trip.
-  5. Pressurized discharge to retention reservoirs protected by non-return (check) valves and ATS standby backup power.
-  6. Automatic low-level shutdown to conserve energy and prevent dry-running damage.
-  7. Municipal SCADA monitoring, maintenance alerts, and traffic VMS coordination.
-- **Stakeholder Impact (`reference/solutions (2).jpeg`):** Residents, motorists, municipal authorities, commercial districts, emergency services, and airports/transit hubs.
+## Overview
 
-## Workspaces
+Urbanization across the UAE has expanded arterial roads and impermeable paved surfaces that limit natural infiltration and amplify surface runoff during intense cloudbursts. **UAE SmartDrain Twin** demonstrates how automated level sensing, PLC-controlled sequential pumping, non-return check valves, ATS emergency backup power, and municipal SCADA monitoring prevent road water-logging—comparing an automated station directly against a legacy passive gravity drain.
 
-1. **3D Twin & SCADA:** Real-time Three.js cutaway of a UAE highway underpass + underground wet well, synchronized 2D SCADA schematic, pump staging cards, telemetry trend graph, subsystem inspector, and storm/fault contingency controls (including instant comparison against a **Legacy Passive Drain**).
-2. **Guided 7-Stage Demo:** Interactive narrated walkthrough with automatic 3D camera choreography covering the April 2024 problem and all 7 automated mechanism stages.
-3. **Problem, Solution & Architecture:** Interactive Fishbone root-cause explorer, field-to-SCADA architecture diagram, live Problem-vs-Solution status matrix, and UAE stakeholder impact cards.
+### Key Capabilities
 
-## Commands
+1. **3D Twin & SCADA Workspace**
+   - Interactive Three.js cutaway of a low-lying UAE highway underpass and underground wet well (`Split cutaway`, `Underground mech`, and `Corridor overview` camera views, plus `Soil X-Ray` and clickable 3D subsystem pins).
+   - Live hydraulic physics (`surfaceRunoffLps`, `grateIntakeLps`, `wetWellLevelM`, `roadWaterDepthCm`, `totalDischargeLps`, and `energySavedPct`).
+   - Synchronized 2D wet-well cross-section SVG, pump status cards (`P1 Lead`, `P2 Lag`, `P3 Peak`), hydro-level trend chart, subsystem inspector, and real-time SCADA event log.
+   - Instant **Automated PLC** vs. **Legacy Passive** comparison and contingency testing:
+     - **UAE Weather Presets:** Light coastal rain (`24 mm/hr`), Dubai Airport (`144 mm/24h` peak), Al Ain Cloudburst (`254 mm/<24h` peak).
+     - **Fault & Resilience Toggles:** Storm grid blackout (ATS `2.5 s` generator changeover), Lead Pump P1 thermal trip (automatic failover), non-return valve bypass, high downstream trunk pressure, grate debris blockage, and ultrasonic probe drift (2-out-of-3 sensor voting).
+2. **Guided 7-Stage Demo**
+   - Narrated presentation walkthrough with automatic 3D camera choreography covering the 16 April 2024 flooding baseline and all 7 automated drainage mechanism steps.
+3. **Problem, Solution & Architecture**
+   - Interactive Fishbone root-cause diagnostics (`6` categories), Field-to-SCADA control loop SVG diagram, live Problem-vs-Solution status matrix, and UAE stakeholder impact cards with one-click simulation triggers.
+
+---
+
+## Step-by-Step Setup Guide
+
+### Prerequisites
+
+- **Node.js** `>= 20` (tested with Node `v24.13.0` and npm `11.21.0`)
+- **Git**
+- A modern browser with **WebGL** enabled (Chrome, Edge, Firefox, or Safari)
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repo-url>
+cd drainageSystem
+```
+
+### 2. Install dependencies
 
 ```bash
 npm install
-npm run dev      # Start local Vite dev server
-npm test         # Run Vitest unit & React integration tests
-npm run lint     # Run ESLint + React Compiler / Rules of React checks
-npm run build    # TypeScript check + production Vite bundle
 ```
+
+### 3. Start the local development server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed in the terminal (by default `http://localhost:5173`) in your browser.
+
+### 4. Run tests and linter (optional verification)
+
+```bash
+# Run unit and UI integration tests (Vitest)
+npm test
+
+# Run ESLint + React Compiler / Rules of React checks
+npm run lint
+```
+
+### 5. Build and preview for production
+
+```bash
+# Typecheck with TypeScript and create the production bundle in dist/
+npm run build
+
+# Serve the production build locally
+npm run preview
+```
+
+---
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server with hot module replacement |
+| `npm run build` | Run `tsc -b` typecheck and build production assets to `dist/` |
+| `npm run preview` | Preview the production `dist/` build locally |
+| `npm test` | Run Vitest test suite once |
+| `npm run test:watch` | Run Vitest in watch mode |
+| `npm run lint` | Lint `src/` and `tests/` with ESLint |
+
+---
+
+## Project Structure
+
+```text
+drainageSystem/
+├── index.html                  # App shell & theme initialization
+├── package.json                # Scripts and dependencies
+├── vite.config.ts              # Vite + React Compiler config
+├── vitest.config.ts            # Vitest jsdom test config
+├── DESIGN.md                   # Design tokens, typography & a11y spec
+├── reference/                  # Initial problem/solution diagrams & notes
+│   ├── example.html
+│   ├── problem.jpeg
+│   ├── solution.jpeg
+│   ├── solutions (1).jpeg      # Mechanism cross-section
+│   ├── solutions (2).jpeg      # Beneficiaries
+│   ├── solutions (3).jpeg      # Problem vs. solution matrix
+│   ├── solutions (4).jpeg      # UAE 16 April 2024 rainfall context
+│   └── working.txt             # 7-step working mechanism
+├── src/
+│   ├── App.tsx                 # Main workspace shell & tab navigation
+│   ├── main.tsx                # React 19 entry point
+│   ├── simulation/
+│   │   ├── hydraulicEngine.ts  # Runoff, wet well, PLC staging & fault physics
+│   │   ├── scenarios.ts        # UAE storm presets, walkthrough & reference data
+│   │   ├── simulationStore.ts  # External store for 60fps 3D + UI sync
+│   │   └── types.ts            # Simulation & subsystem TypeScript types
+│   ├── three/
+│   │   ├── DrainageSceneCanvas.tsx  # WebGL renderer, OrbitControls & raycasting
+│   │   ├── buildDrainageWorld.ts    # 3D underpass, wet well, pumps, valve & rain
+│   │   └── scenePalette.ts          # 3D material color palette
+│   ├── components/
+│   │   ├── ControlsSidebar.tsx
+│   │   ├── EngineeringReferenceView.tsx
+│   │   ├── ScadaCrossSectionSvg.tsx
+│   │   ├── ScadaTelemetryPane.tsx
+│   │   ├── SubsystemInspector.tsx
+│   │   ├── TelemetrySparklineSvg.tsx
+│   │   └── WalkthroughPanel.tsx
+│   └── styles/
+│       ├── tokens.css          # Dark/light semantic CSS tokens
+│       └── app.css             # Responsive layout & component styles
+└── tests/
+    ├── setup.ts
+    ├── hydraulicEngine.test.ts # Hydraulic & PLC invariant tests
+    └── app.test.tsx            # UI, keyboard nav & preset integration tests
+```
+
+---
+
+## Tech Stack
+
+- **UI & State:** React 19, TypeScript, React Compiler (`babel-plugin-react-compiler`), `lucide-react`
+- **3D Rendering:** Three.js (`WebGLRenderer`, `OrbitControls`, `PCFSoftShadowMap`, `ACESFilmicToneMapping`)
+- **Build & Quality:** Vite 8, ESLint 9 (`eslint-plugin-react-hooks`), Vitest, React Testing Library
