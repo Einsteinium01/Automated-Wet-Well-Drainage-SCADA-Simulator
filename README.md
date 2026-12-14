@@ -4,10 +4,10 @@ Interactive 3D Digital Twin, Hydraulic Physics Engine, and SCADA Telemetry Simul
 
 ## Domain Grounding
 
-Built directly from the project problem/solution artifacts in this workspace:
-- **Problem & Root Causes (`problem.jpeg`):** Six root-cause categories driving urban water-logging—insufficient drainage capacity, blocked drains, intense rainfall/sudden downpours, rapid urbanization/impermeable concrete surfaces, low-lying road design, delayed maintenance, and emergency response delays.
-- **UAE Relevance (`solutions (4).jpeg`):** Models the **16 April 2024** cloudburst benchmark (**254 mm** in Al Ain in under 24 hours; **144 mm** at Dubai International Airport) on high-runoff impermeable urban arteries.
-- **Automated Working Mechanism (`working.txt`, `solution.jpeg`, `solutions (1).jpeg`, `solutions (3).jpeg`):**
+Built directly from the project problem/solution artifacts in `reference/`:
+- **Problem & Root Causes (`reference/problem.jpeg`):** Six root-cause categories driving urban water-logging—insufficient drainage capacity, blocked drains, intense rainfall/sudden downpours, rapid urbanization/impermeable concrete surfaces, low-lying road design, delayed maintenance, and emergency response delays.
+- **UAE Relevance (`reference/solutions (4).jpeg`):** Models the **16 April 2024** cloudburst benchmark (**254 mm** in Al Ain in under 24 hours; **144 mm** at Dubai International Airport) on high-runoff impermeable urban arteries.
+- **Automated Working Mechanism (`reference/working.txt`, `reference/solution.jpeg`, `reference/solutions (1).jpeg`, `reference/solutions (3).jpeg`):**
   1. Rainwater collection via grated underpass inlets into underground wet wells.
   2. Continuous ultrasonic, radar, and pressure water-level detection with 2-out-of-3 redundant voting.
   3. PLC threshold comparison (`0.55 m` stop, `1.25 m` Lead Pump 1, `2.05 m` Lag Pump 2, `2.70 m` Peak Pump 3, `3.15 m` Critical Alarm).
@@ -15,7 +15,7 @@ Built directly from the project problem/solution artifacts in this workspace:
   5. Pressurized discharge to retention reservoirs protected by non-return (check) valves and ATS standby backup power.
   6. Automatic low-level shutdown to conserve energy and prevent dry-running damage.
   7. Municipal SCADA monitoring, maintenance alerts, and traffic VMS coordination.
-- **Stakeholder Impact (`solutions (2).jpeg`):** Residents, motorists, municipal authorities, commercial districts, emergency services, and airports/transit hubs.
+- **Stakeholder Impact (`reference/solutions (2).jpeg`):** Residents, motorists, municipal authorities, commercial districts, emergency services, and airports/transit hubs.
 
 ## Workspaces
 
