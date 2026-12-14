@@ -15,7 +15,7 @@ export const WET_WELL_MAX_VOLUME_L = WET_WELL_HEIGHT_M * WET_WELL_AREA_M2 * 1000
 
 export const ROAD_CATCHMENT_AREA_M2 = 4500;
 export const UNDERPASS_CONVERGENCE = 1.45;
-export const ROAD_DEPRESSION_AREA_M2 = 85; // 1 cm standing water = 850 L
+export const ROAD_DEPRESSION_AREA_M2 = 55; // 1 cm standing water in underpass trough = 550 L
 export const MAX_ROAD_DEPTH_CM = 48;
 
 export const MAX_CLEAN_GRATE_LPS = 260;
@@ -89,6 +89,43 @@ export function createInitialSimulationState(
   const clampedLevel = clamp(initialLevelM, 0.08, WET_WELL_HEIGHT_M);
   const clampedRoad = clamp(initialRoadCm, 0, MAX_ROAD_DEPTH_CM);
 
+  const initialAlerts: ScadaAlert[] = [
+    {
+      id: "init-1",
+      simTimeSec: 0,
+      severity: "info",
+      source: "SCADA",
+      message: "Underpass drainage telemetry online. Ultrasonic, radar, and pressure sensors active.",
+    },
+  ];
+  if (controls.grateClogPct >= 45) {
+    initialAlerts.unshift({
+      id: "init-clog",
+      simTimeSec: 0,
+      severity: "warning",
+      source: "Drain Inlet",
+      message: `Debris blockage at ${Math.round(controls.grateClogPct)}%. Maintenance crew dispatch queued.`,
+    });
+  }
+  if (controls.pump1Fault) {
+    initialAlerts.unshift({
+      id: "init-pump1",
+      simTimeSec: 0,
+      severity: "critical",
+      source: "Pump Diagnostics",
+      message: "Pump P1 thermal overload trip. PLC promoted standby pump and alerted maintenance.",
+    });
+  }
+  if (controls.sensorDriftFault) {
+    initialAlerts.unshift({
+      id: "init-sensor",
+      simTimeSec: 0,
+      severity: "warning",
+      source: "Sensor Array",
+      message: "Ultrasonic sensor deviation detected; 2oo3 voting holding accuracy via radar & pressure.",
+    });
+  }
+
   return {
     simTimeSec: 0,
     controls,
@@ -118,15 +155,7 @@ export function createInitialSimulationState(
     energySavedPct: 100,
     maintenanceRequired: controls.grateClogPct >= 45 || controls.pump1Fault || controls.sensorDriftFault,
     trafficStatus: clampedRoad >= 12 ? "FLOOD_DIVERT" : clampedRoad >= 4 ? "CAUTION" : "CLEAR",
-    alerts: [
-      {
-        id: "init-1",
-        simTimeSec: 0,
-        severity: "info",
-        source: "SCADA",
-        message: "Underpass drainage telemetry online. Ultrasonic, radar, and pressure sensors active.",
-      },
-    ],
+    alerts: initialAlerts,
     history: [
       {
         t: 0,
@@ -204,13 +233,14 @@ function computeSensors(
 export function stepSimulation(
   prev: SimulationState,
   rawDtSec: number,
+  nextControlsOverride?: SimulationControls,
 ): SimulationState {
   const dtWall = clamp(rawDtSec, 0, 0.25);
   if (dtWall <= 0) return prev;
 
-  const dt = dtWall * prev.controls.timeScale;
+  const controls = nextControlsOverride ?? prev.controls;
+  const dt = dtWall * controls.timeScale;
   const nextTime = prev.simTimeSec + dt;
-  const { controls } = prev;
   let alerts = prev.alerts;
 
   // 1. Power & ATS Emergency Backup State Machine

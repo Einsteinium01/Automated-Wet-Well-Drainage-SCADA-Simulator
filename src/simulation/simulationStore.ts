@@ -153,13 +153,7 @@ export class SimulationStore {
 
   updateControls(patch: Partial<SimulationControls>): void {
     const nextControls = { ...this.snapshot.sim.controls, ...patch };
-    const nextSim = stepSimulation(
-      {
-        ...this.snapshot.sim,
-        controls: nextControls,
-      },
-      0.016,
-    );
+    const nextSim = stepSimulation(this.snapshot.sim, 0.016, nextControls);
     this.snapshot = {
       ...this.snapshot,
       sim: nextSim,
@@ -171,13 +165,7 @@ export class SimulationStore {
     const preset = WEATHER_PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
     const nextControls = { ...this.snapshot.sim.controls, ...preset.controls };
-    const nextSim = stepSimulation(
-      {
-        ...this.snapshot.sim,
-        controls: nextControls,
-      },
-      0.016,
-    );
+    const nextSim = stepSimulation(this.snapshot.sim, 0.016, nextControls);
     this.snapshot = {
       ...this.snapshot,
       walkthroughActive: false,
