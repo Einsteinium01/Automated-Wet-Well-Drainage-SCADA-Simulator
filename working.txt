@@ -1,0 +1,8 @@
+Step-by-step working mechanism
+1. Rainwater collection: Rainwater from roads, buildings and paved surfaces enters drainage channels and flows towards underground collection chambers called wet wells.
+2. Water-level detection: Ultrasonic, radar or pressure sensors continuously measure the accumulated water level inside the drainage chambers.
+3. Automatic decision-making: Sensor readings are transmitted to a Programmable Logic Controller (PLC), which compares the water level against predetermined safety thresholds.
+4. Automatic pump activation: When the water reaches the activation threshold, the controller automatically switches on the drainage pump. Additional pumps can be activated if the water level continues rising.
+5. Water discharge: Excess rainwater is transferred through underground pipelines to designated reservoirs, stormwater networks, retention ponds or approved discharge outlets.
+6. Automatic shutdown: Once the water returns to a safe level, the pumps automatically switch off, conserving energy and preventing dry-running damage.
+7. Real-time monitoring: Municipal authorities can remotely monitor water levels, pump performance, equipment failures and flood warnings through a central SCADA monitoring system.
