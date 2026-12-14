@@ -35,7 +35,7 @@ Urbanization across the UAE has expanded arterial roads and impermeable paved su
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Einsteinium01/Automated-Wet-Well-Drainage-SCADA-Simulator
 cd drainageSystem
 ```
 
